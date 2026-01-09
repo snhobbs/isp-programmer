@@ -14,6 +14,13 @@ To prevent bricking the chip during an interrupted write:
 
 This ensures that any failure during programming will leave the chip in ISP mode.
 
+### Auto ISP Mode Entry
+The `--isp-entry` option controls the UART RTS and DTR lines to automatically enter ISP mode. This option requires:
+- DTR connects to chip /Reset pin
+- RTS connects to chip ISP_Entry pin
+
+Alternatively, you can manually enter ISP mode by asserting both /Reset and ISP_Entry pins low, then releasing /Reset.
+
 ## Chip Families Supported:
 + LPC80x
     + LPC802
@@ -46,23 +53,23 @@ The configuration file is identical to that used by the [lpctools project](http:
 ### From PyPI
 
 ```bash
-pip install ispprogrammer
+pipx install ispprogrammer
 ```
 
 ### From Source
 ```bash
 git clone https://github.com/snhobbs/isp-programmer.git
 cd isp-programmer
-pip install .
+pipx install . --force
 ```
 
 > Default chip definitions are bundled. For custom chips, use the --config-file flag or copy your lpctools_parts.def to /etc/lpctools_parts.def.
 
 
 ## Usage
-### Erase Entire Flash
+### Erase Entire Flash with Auto ISP Mode Entry
 ```bash
-ispprogrammer --device /dev/ttyUSB0 -b 9600 -crystal_frequency 12000 masserase
+ispprogrammer --device /dev/ttyUSB0 --isp-entry erase
 ```
 
 ### Program Flash Image
